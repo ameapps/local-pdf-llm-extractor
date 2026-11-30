@@ -66,6 +66,7 @@ echo import path from 'node:path';
 echo import ^{ PDFParse ^} from 'pdf-parse';
 echo.
 echo const CARTELLA_BOLLETTE = './bollette';
+echo const CARTELLA_OUTPUT = './output';
 echo const LM_STUDIO_URL = 'http://localhost:1234/v1/chat/completions';
 echo.
 echo async function analizzaTestoConGemma^(nomeFile, testoPdf^) ^{
@@ -136,7 +137,13 @@ echo     ^}
 echo   ^}
 echo.
 echo   console.log^('\n--- RIEPILOGO BOLLETTE ---'^);
-echo   console.table^(risultati^);
+echo   console.log^(risultati^);
+echo.
+echo   fs.mkdirSync^(CARTELLA_OUTPUT, ^{ recursive: true ^}^);
+echo   const timestamp = new Date^(^).toISOString^(^).replace^(/[:.]/g, '-'^);
+echo   const percorsoOutput = path.join^(CARTELLA_OUTPUT, `risultati-${timestamp}.json`^);
+echo   fs.writeFileSync^(percorsoOutput, JSON.stringify^(risultati, null, 2^), 'utf8'^);
+echo   console.log^(`\nRisultati salvati in: ${percorsoOutput}`^);
 echo ^}
 echo.
 echo main^(^);
