@@ -73,7 +73,7 @@ async function main() {
   }
 
   console.log('\n--- RIEPILOGO BOLLETTE ---');
-  console.table(risultati);
+  console.log(risultati);
 }
 
 main();
