@@ -3,6 +3,7 @@ import path from 'node:path';
 import { PDFParse } from 'pdf-parse';
 
 const CARTELLA_BOLLETTE = './bollette';
+const CARTELLA_OUTPUT = './output';
 const LM_STUDIO_URL = 'http://localhost:1234/v1/chat/completions';
 
 async function analizzaTestoConGemma(nomeFile, testoPdf) {
@@ -74,6 +75,12 @@ async function main() {
 
   console.log('\n--- RIEPILOGO BOLLETTE ---');
   console.log(risultati);
+
+  fs.mkdirSync(CARTELLA_OUTPUT, { recursive: true });
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const percorsoOutput = path.join(CARTELLA_OUTPUT, `risultati-${timestamp}.json`);
+  fs.writeFileSync(percorsoOutput, JSON.stringify(risultati, null, 2), 'utf8');
+  console.log(`\nRisultati salvati in: ${percorsoOutput}`);
 }
 
 main();
